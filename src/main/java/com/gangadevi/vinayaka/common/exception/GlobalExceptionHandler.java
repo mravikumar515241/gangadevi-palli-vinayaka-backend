@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
@@ -33,6 +34,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ApiErrorResponse notFound(ResourceNotFoundException e, HttpServletRequest request) {
         return error(HttpStatus.NOT_FOUND, "Not Found", "RESOURCE_NOT_FOUND", e.getMessage(), request, Map.of());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiErrorResponse missingRoute(NoResourceFoundException e, HttpServletRequest request) {
+        return error(HttpStatus.NOT_FOUND, "Not Found", "ROUTE_NOT_FOUND",
+                "No API endpoint or static resource exists for this path", request, Map.of());
     }
 
     @ExceptionHandler(ConflictException.class)

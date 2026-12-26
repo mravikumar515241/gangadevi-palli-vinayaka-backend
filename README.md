@@ -157,13 +157,21 @@ Gallery now supports real image uploads to Cloudinary while PostgreSQL stores on
 
 ### Cloudinary configuration
 
-Set these environment variables before using the upload endpoint:
+The backend loads a `.env` file from the backend project directory at startup. Copy the example file and fill in the Cloudinary values:
 
 ```powershell
-$env:CLOUDINARY_CLOUD_NAME="your-cloud-name"
-$env:CLOUDINARY_API_KEY="your-api-key"
-$env:CLOUDINARY_API_SECRET="your-cloudinary-api-secret"
+Copy-Item .env.example .env
 ```
+
+Then edit `.env` and set these entries to the credentials from your Cloudinary dashboard:
+
+```dotenv
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-cloudinary-api-secret
+```
+
+Keep `.env` local; it is excluded from Git and Docker build contexts. When launching from an IDE, use the backend directory as the working directory so Spring can find `.env`.
 
 Optional upload limits:
 
