@@ -36,6 +36,10 @@ spring:
 
 server:
   port: ${SERVER_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: application/json,text/html,text/plain,text/css,application/javascript,image/svg+xml
   error:
     include-message: never
     include-stacktrace: never
